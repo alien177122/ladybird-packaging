@@ -1,0 +1,36 @@
+# Maintainer: Ladybird Community <community@ladybird.org>
+pkgname=ladybird-bin
+pkgver=2026.49.1
+pkgrel=1
+pkgdesc="Ladybird - a truly independent web browser (binary AppImage)"
+arch=('x86_64' 'aarch64')
+url="https://ladybird.org"
+license=('BSD-2-Clause')
+depends=('fuse2')
+provides=('ladybird')
+conflicts=('ladybird' 'ladybird-git')
+options=('!strip')
+
+source_x86_64=("ladybird-${pkgver}-Linux-x86_64.AppImage::https://download.ladybird.org/linux/${pkgver}/ladybird-${pkgver}-Linux-x86_64.AppImage")
+source_aarch64=("ladybird-${pkgver}-Linux-aarch64.AppImage::https://download.ladybird.org/linux/${pkgver}/ladybird-${pkgver}-Linux-aarch64.AppImage")
+
+sha256sums_x86_64=('3082f7d3106229ee331ec73eadb8b21d0f36e2bbb94ea0be75d310bb94a943e4')
+sha256sums_aarch64=('ae2933b6f92b02ba0a311afd53e27877679951ba0e67bbb44d0830990e158249')
+
+package() {
+    install -Dm755 "${srcdir}/ladybird-${pkgver}-Linux-${CARCH}.AppImage" \
+        "${pkgdir}/usr/bin/ladybird"
+
+    # Desktop entry
+    install -Dm644 /dev/stdin "${pkgdir}/usr/share/applications/ladybird.desktop" <<EOF
+[Desktop Entry]
+Name=Ladybird
+Comment=A truly independent web browser
+Exec=/usr/bin/ladybird %U
+Icon=ladybird
+Type=Application
+Categories=Network;WebBrowser;
+MimeType=text/html;text/xml;application/xhtml+xml;x-scheme-handler/http;x-scheme-handler/https;
+EOF
+}
+EOF
